@@ -29,6 +29,7 @@ async function withRetry<T>(label: string, fn: () => Promise<T>, attempts = 6): 
     }
   }
   throw lastErr;
+}
 
 const EVENTS = [
   {
