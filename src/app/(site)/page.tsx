@@ -10,9 +10,9 @@ import React from "react";
 import { CountryBadge } from "@/components/ui/country-badge";
 import { HeroVideo } from "@/components/ui/hero-video";
 import { eventsContent } from "@/content/events";
+import { worldArenaPoloChampionship2026 } from "@/content/world-arena-polo-championship-2026";
 import { getNewsArticles } from "@/lib/news";
 import { getHomeContent } from "@/lib/site";
-import { worldArenaPoloChampionship2026 } from "@/content/world-arena-polo-championship-2026";
 
 const countryFlagComponents: Record<
   string,
@@ -40,144 +40,131 @@ export default async function HomePage() {
         imageAlt={heroSlide.imageAlt}
       />
 
-      {/* Featured Results — II Telangana State Equestrian Championship */}
-      <section className="relative overflow-hidden bg-gradient-to-r from-brand-950 via-brand-900 to-neutral-950 text-white">
-        <div className="absolute inset-0 pointer-events-none overflow-hidden">
+      {/* December 2026 at HPRC — Arena Polo Tournament + Photography Contest */}
+      <section className="relative overflow-hidden bg-gradient-to-br from-neutral-950 via-brand-900 to-neutral-950 py-16 text-white sm:py-20">
+        <div className="pointer-events-none absolute inset-0 overflow-hidden">
           <div className="absolute -top-24 -right-24 h-96 w-96 rounded-full bg-brand-500/20 blur-3xl" />
-          <div className="absolute -bottom-24 -left-24 h-96 w-96 rounded-full bg-brand-400/15 blur-3xl" />
+          <div className="absolute -bottom-24 -left-24 h-96 w-96 rounded-full bg-gold-400/10 blur-3xl" />
         </div>
-        <div className="container relative z-10 py-10 lg:py-14">
-          <div className="flex flex-col lg:flex-row items-center justify-between gap-8 rounded-3xl border border-brand-500/30 bg-white/5 p-8 lg:p-10 backdrop-blur-md shadow-2xl">
-            <div className="space-y-4 text-center lg:text-left max-w-2xl">
-              <div className="inline-flex items-center gap-2.5 rounded-full border border-emerald-400/30 bg-emerald-500/20 px-4 py-1.5 backdrop-blur-md">
-                <span className="h-2 w-2 rounded-full bg-emerald-400" />
-                <span className="text-xs font-bold uppercase tracking-[0.2em] text-emerald-300 font-display">
-                  Results Announced · State Championship
-                </span>
-              </div>
-              <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold font-display tracking-tight text-white">
-                II Telangana State Equestrian Championship
-              </h2>
-              <p className="text-white/80 text-sm sm:text-base leading-relaxed font-body">
-                17 &amp; 18 October 2026 · Pothuraju Sridhar on Dilano wins the 110–115 cm Open. Sixteen state titles decided across Hacks, Dressage and Show Jumping, with medals presented by TPCC President Sri B. Mahesh Kumar Goud.
-              </p>
-            </div>
-            <div className="flex flex-col sm:flex-row items-center gap-4 flex-shrink-0">
-              <Link
-                href="/events/news/tsec-2026-results"
-                className="group inline-flex items-center justify-center gap-3 rounded-2xl bg-brand-500 px-8 py-4 text-base font-bold text-white shadow-xl shadow-brand-500/30 transition-all duration-300 hover:bg-brand-600 hover:-translate-y-0.5 hover:shadow-2xl hover:shadow-brand-500/50 font-display"
-              >
-                <span>View Results</span>
-                <svg className="h-5 w-5 transition-transform duration-300 group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
-                </svg>
-              </Link>
-              <Link
-                href="/events/telangana-state-championship-2026"
-                className="inline-flex items-center justify-center gap-2 rounded-2xl border border-white/20 bg-white/10 px-6 py-4 text-sm font-bold text-white backdrop-blur-sm transition-all duration-300 hover:bg-white/20 font-display"
-              >
-                Event Page
-              </Link>
-            </div>
+        <div className="container relative z-10 space-y-10">
+          <div className="mx-auto max-w-2xl space-y-3 text-center">
+            <p className="text-xs font-bold uppercase tracking-[0.3em] text-gold-400 font-display">
+              December 2026 at HPRC
+            </p>
+            <h2 className="text-3xl font-extrabold tracking-tight font-display sm:text-4xl lg:text-5xl">
+              Four nights of polo under lights
+            </h2>
+            <p className="text-sm text-white/75 sm:text-base font-body">
+              17 – 20 December · HPRC Arena, Aziznagar. Play in it, or photograph it.
+            </p>
           </div>
-        </div>
-      </section>
 
-      {/* August 2026 Results — NQ & EC */}
-      <section className="relative overflow-hidden bg-white">
-        <div className="container relative z-10 py-12 lg:py-20">
-          <div className="grid gap-8 lg:grid-cols-2">
-            {/* National Qualifier 2026 */}
-            <div className="relative group overflow-hidden rounded-[2.5rem] bg-neutral-900 shadow-2xl">
-              <div className="absolute inset-0">
+          <div className="grid gap-6 lg:grid-cols-2">
+            {/* HPRC Arena Polo Tournament — December 2026 */}
+            <article className="group relative overflow-hidden rounded-3xl border border-white/15 bg-white/5 shadow-2xl backdrop-blur-md">
+              <div className="relative aspect-[16/9] overflow-hidden">
                 <Image
-                  src="/images/ec2026/aamir-shahnawaz-1.jpg"
-                  alt="Dressage at the National Qualifier 2026"
+                  src="/events/arena-polo-dec-2026/hero.jpg"
+                  alt="Arena polo under lights at HPRC"
                   fill
                   sizes="(min-width: 1024px) 50vw, 100vw"
-                  quality={60}
-                  className="object-cover object-center transition-transform duration-1000 group-hover:scale-105"
+                  className="object-cover transition-transform duration-700 group-hover:scale-105"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-neutral-900 via-neutral-900/70 to-neutral-900/20"></div>
-              </div>
-
-              <div className="relative z-10 space-y-6 p-8 sm:p-12">
-                <div className="inline-flex items-center gap-3 rounded-full border border-emerald-400/30 bg-emerald-500/20 px-5 py-2.5 backdrop-blur-md">
-                  <span className="h-2.5 w-2.5 rounded-full bg-emerald-400"></span>
-                  <span className="text-xs font-bold uppercase tracking-[0.2em] text-emerald-300 font-display">
-                    Results Announced
-                  </span>
+                <div className="absolute inset-0 bg-gradient-to-t from-neutral-950 via-neutral-950/30 to-transparent" />
+                <span className="absolute left-5 top-5 inline-flex items-center gap-2 rounded-full border border-emerald-400/30 bg-emerald-500/20 px-3 py-1 text-[11px] font-bold uppercase tracking-[0.2em] text-emerald-300 backdrop-blur-md">
+                  <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
+                  Entries open · Members
+                </span>
+                <div className="absolute bottom-4 left-5 right-5 flex gap-2">
+                  {["tigers", "warriors", "chargers", "artists", "devils", "titans"].map((t) => (
+                    <div key={t} className="relative h-10 w-10 sm:h-12 sm:w-12">
+                      <Image
+                        src={`/events/arena-polo-dec-2026/${t}.png`}
+                        alt={t}
+                        fill
+                        sizes="48px"
+                        className="object-contain drop-shadow-lg"
+                      />
+                    </div>
+                  ))}
                 </div>
-
-                <div className="space-y-3">
-                  <p className="text-lg font-medium text-brand-400 font-display italic tracking-wide">
-                    12 – 14 August 2026 · HPRC, Gandipet
-                  </p>
-                  <h2 className="text-[clamp(2rem,4.5vw,3.25rem)] font-extrabold leading-[1.05] text-white font-display tracking-tight">
-                    National <br /> Qualifier <span className="text-brand-300">2026</span>
-                  </h2>
-                  <p className="max-w-md text-base text-white/70 leading-relaxed font-light font-body">
-                    Dressage and Show Jumping placings across Children, Junior and Young Rider categories.
-                  </p>
-                </div>
-
-                <Link
-                  href="/events/news/nq-2026-results"
-                  className="group/btn inline-flex items-center justify-center gap-3 rounded-2xl bg-brand-500 px-8 py-4 text-base font-bold text-white shadow-2xl transition-all duration-300 hover:bg-brand-600 hover:-translate-y-1 font-display"
-                >
-                  <span>View Results</span>
-                  <svg className="h-5 w-5 transition-transform duration-300 group-hover/btn:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
-                  </svg>
-                </Link>
               </div>
-            </div>
+              <div className="space-y-4 p-6 sm:p-8">
+                <h3 className="text-2xl font-bold font-display sm:text-3xl">
+                  HPRC Arena Polo Tournament
+                </h3>
+                <p className="text-sm leading-relaxed text-white/80 font-body">
+                  The second edition, 17 – 20 December, Final on Sunday 20 December. Enter as an
+                  individual; the Committee draws six balanced teams on 7 December. ₹5,000 per
+                  player, jersey included.
+                </p>
+                <p className="text-xs font-semibold uppercase tracking-[0.2em] text-gold-400">
+                  Entries close Sunday 6 December, 6:00 PM
+                </p>
+                <div className="flex flex-wrap gap-3 pt-1">
+                  <Link
+                    href="/events/hprc-arena-polo-dec-26#register"
+                    className="inline-flex items-center justify-center rounded-2xl bg-brand-500 px-6 py-3 text-sm font-bold text-white shadow-xl shadow-brand-500/30 transition-all hover:-translate-y-0.5 hover:bg-brand-600 font-display"
+                  >
+                    Enter the Tournament
+                  </Link>
+                  <Link
+                    href="/events/hprc-arena-polo-dec-26"
+                    className="inline-flex items-center justify-center rounded-2xl border border-white/20 bg-white/10 px-6 py-3 text-sm font-bold text-white transition-all hover:bg-white/20 font-display"
+                  >
+                    Prospectus
+                  </Link>
+                </div>
+              </div>
+            </article>
 
-            {/* HPRC Equestrian Challenge 2026 */}
-            <div className="relative group overflow-hidden rounded-[2.5rem] bg-neutral-900 shadow-2xl">
-              <div className="absolute inset-0">
+            {/* HPRC Amateur Polo Photography Contest 2026 */}
+            <article className="group relative overflow-hidden rounded-3xl border border-white/15 bg-white/5 shadow-2xl backdrop-blur-md">
+              <div className="relative aspect-[16/9] overflow-hidden">
                 <Image
-                  src="/images/ec2026/action-1.jpg"
-                  alt="Show Jumping action at the HPRC Equestrian Challenge 2026"
+                  src="/events/arena-polo-2026/action2.jpg"
+                  alt="Polo action at HPRC"
                   fill
                   sizes="(min-width: 1024px) 50vw, 100vw"
-                  quality={60}
-                  className="object-cover object-center transition-transform duration-1000 group-hover:scale-105"
+                  className="object-cover transition-transform duration-700 group-hover:scale-105"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-neutral-900 via-neutral-900/70 to-neutral-900/20"></div>
+                <div className="absolute inset-0 bg-gradient-to-t from-neutral-950 via-neutral-950/30 to-transparent" />
+                <span className="absolute left-5 top-5 inline-flex items-center gap-2 rounded-full border border-gold-400/40 bg-gold-400/20 px-3 py-1 text-[11px] font-bold uppercase tracking-[0.2em] text-gold-200 backdrop-blur-md">
+                  <span className="h-1.5 w-1.5 rounded-full bg-gold-400" />
+                  Open to all · Amateurs
+                </span>
+                <p className="absolute bottom-4 left-5 right-5 text-lg font-semibold italic text-white font-accent sm:text-xl">
+                  Photograph the polo. Win the cover.
+                </p>
               </div>
-
-              <div className="relative z-10 space-y-6 p-8 sm:p-12">
-                <div className="inline-flex items-center gap-3 rounded-full border border-emerald-400/30 bg-emerald-500/20 px-5 py-2.5 backdrop-blur-md">
-                  <span className="h-2.5 w-2.5 rounded-full bg-emerald-400"></span>
-                  <span className="text-xs font-bold uppercase tracking-[0.2em] text-emerald-300 font-display">
-                    Results Announced
-                  </span>
+              <div className="space-y-4 p-6 sm:p-8">
+                <h3 className="text-2xl font-bold font-display sm:text-3xl">
+                  Polo Photography Contest
+                </h3>
+                <p className="text-sm leading-relaxed text-white/80 font-body">
+                  Bring a camera or a phone and shoot the tournament. The top photograph becomes the
+                  cover of The Great Indian Chukker, Volume 03. ₹1,000 per photographer; up to ten
+                  photographs by 30 December.
+                </p>
+                <p className="text-xs font-semibold uppercase tracking-[0.2em] text-gold-400">
+                  Register by Wednesday 16 December
+                </p>
+                <div className="flex flex-wrap gap-3 pt-1">
+                  <Link
+                    href="/events/polo-photography-contest-dec-26#register"
+                    className="inline-flex items-center justify-center rounded-2xl bg-brand-500 px-6 py-3 text-sm font-bold text-white shadow-xl shadow-brand-500/30 transition-all hover:-translate-y-0.5 hover:bg-brand-600 font-display"
+                  >
+                    Enter the Contest
+                  </Link>
+                  <Link
+                    href="/events/polo-photography-contest-dec-26"
+                    className="inline-flex items-center justify-center rounded-2xl border border-white/20 bg-white/10 px-6 py-3 text-sm font-bold text-white transition-all hover:bg-white/20 font-display"
+                  >
+                    Rules and Prizes
+                  </Link>
                 </div>
-
-                <div className="space-y-3">
-                  <p className="text-lg font-medium text-brand-400 font-display italic tracking-wide">
-                    14 – 16 August 2026 · HPRC, Gandipet
-                  </p>
-                  <h2 className="text-[clamp(2rem,4.5vw,3.25rem)] font-extrabold leading-[1.05] text-white font-display tracking-tight">
-                    Equestrian <br /> <span className="text-brand-300">Challenge</span> 2026
-                  </h2>
-                  <p className="max-w-md text-base text-white/70 leading-relaxed font-light font-body">
-                    Hacks, Dressage &amp; Show Jumping placings across fourteen classes at the 2nd edition.
-                  </p>
-                </div>
-
-                <Link
-                  href="/events/news/ec-aug-2026-results"
-                  className="group/btn inline-flex items-center justify-center gap-3 rounded-2xl bg-brand-500 px-8 py-4 text-base font-bold text-white shadow-2xl transition-all duration-300 hover:bg-brand-600 hover:-translate-y-1 font-display"
-                >
-                  <span>View Results</span>
-                  <svg className="h-5 w-5 transition-transform duration-300 group-hover/btn:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
-                  </svg>
-                </Link>
               </div>
-            </div>
+            </article>
           </div>
         </div>
       </section>
@@ -217,7 +204,10 @@ export default async function HomePage() {
                   </span>
                 </h2>
                 <p className="text-base sm:text-lg text-white/85 leading-relaxed font-light font-body max-w-2xl">
-                  HPRC India embarks on a historic two-country international tour taking on Madrid Polo Club and Commonwealth Polo Club (Kentucky) — the club&apos;s third overseas outing and the latest step in positioning Hyderabad as a premier global polo destination.
+                  HPRC India embarks on a historic two-country international tour taking on Madrid
+                  Polo Club and Commonwealth Polo Club (Kentucky) — the club&apos;s third overseas
+                  outing and the latest step in positioning Hyderabad as a premier global polo
+                  destination.
                 </p>
               </div>
 
@@ -234,8 +224,12 @@ export default async function HomePage() {
                     />
                   </div>
                   <div>
-                    <span className="block text-xs font-bold uppercase tracking-wider text-brand-400 font-display">Leg 1 · Spain</span>
-                    <span className="text-sm sm:text-base font-bold text-white font-display">Madrid Polo Club</span>
+                    <span className="block text-xs font-bold uppercase tracking-wider text-brand-400 font-display">
+                      Leg 1 · Spain
+                    </span>
+                    <span className="text-sm sm:text-base font-bold text-white font-display">
+                      Madrid Polo Club
+                    </span>
                     <span className="block text-xs text-white/60 font-body">26 – 27 September</span>
                   </div>
                 </div>
@@ -251,9 +245,15 @@ export default async function HomePage() {
                     />
                   </div>
                   <div>
-                    <span className="block text-xs font-bold uppercase tracking-wider text-amber-400 font-display">Leg 2 · USA</span>
-                    <span className="text-sm sm:text-base font-bold text-white font-display">Commonwealth Polo</span>
-                    <span className="block text-xs text-white/60 font-body">3 October · Under Lights</span>
+                    <span className="block text-xs font-bold uppercase tracking-wider text-amber-400 font-display">
+                      Leg 2 · USA
+                    </span>
+                    <span className="text-sm sm:text-base font-bold text-white font-display">
+                      Commonwealth Polo
+                    </span>
+                    <span className="block text-xs text-white/60 font-body">
+                      3 October · Under Lights
+                    </span>
                   </div>
                 </div>
               </div>
@@ -271,7 +271,12 @@ export default async function HomePage() {
                     stroke="currentColor"
                     viewBox="0 0 24 24"
                   >
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
+                    <path
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      strokeWidth={2}
+                      d="M17 8l4 4m0 0l-4 4m4-4H3"
+                    />
                   </svg>
                 </Link>
 
@@ -315,139 +320,6 @@ export default async function HomePage() {
                   </div>
                 </div>
               </Link>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Featured Award - Indian Polo Awards - Sophisticated Design */}
-      <section className="relative overflow-hidden bg-gradient-to-br from-neutral-900 via-brand-900 to-neutral-900 py-16 sm:py-24 lg:py-32">
-        {/* Subtle Background Image of the Award Ceremony */}
-        <div className="absolute inset-0 opacity-20">
-          <Image
-            src="/documents/news/arena-polo-club-of-the-season.jpg"
-            alt="Award Ceremony Background"
-            fill
-            className="object-cover object-center"
-          />
-          <div className="absolute inset-0 bg-neutral-900/70 backdrop-blur-sm"></div>
-        </div>
-
-        {/* Sophisticated Decorative Elements */}
-        <div className="absolute top-0 right-0 w-[20rem] h-[20rem] sm:w-[30rem] sm:h-[30rem] bg-brand-600/10 blur-[100px]"></div>
-        <div className="absolute bottom-0 left-0 w-[20rem] h-[20rem] sm:w-[30rem] sm:h-[30rem] bg-[#d97706]/10 blur-[100px]"></div>
-
-        {/* Award Logo - centered */}
-        <div className="absolute top-6 left-1/2 -translate-x-1/2 z-20 flex items-center justify-center rounded-[1.5rem] bg-white/5 backdrop-blur-md border border-white/10 px-6 py-4 shadow-2xl">
-          <Image
-            src="/TIPA.png"
-            alt="The Indian Polo Awards"
-            width={120}
-            height={80}
-            className="h-10 sm:h-12 w-auto object-contain"
-          />
-        </div>
-
-        <div className="container relative z-10 pt-20 sm:pt-24">
-          <div className="grid lg:grid-cols-2 gap-8 sm:gap-12 lg:gap-20 items-center">
-            {/* Elegant Content Side */}
-            <div className="text-white space-y-6 sm:space-y-10">
-              {/* Sophisticated Badge */}
-              <div className="inline-flex items-center gap-2 sm:gap-3 bg-[#d97706]/15 backdrop-blur-md border border-[#d97706]/30 px-3 sm:px-5 py-2 sm:py-2.5 rounded-full">
-                <span className="h-1.5 sm:h-2 w-1.5 sm:w-2 bg-[#d97706] animate-pulse rounded-full shadow-[0_0_8px_#d97706]"></span>
-                <span className="text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.15em] sm:tracking-[0.2em] text-[#d97706] font-display">
-                  Recent Achievement
-                </span>
-              </div>
-
-              {/* Elegant Typography */}
-              <div className="space-y-4 sm:space-y-6">
-                <h2 className="text-[clamp(2rem,5vw,3.5rem)] sm:text-[clamp(2.5rem,5vw,4rem)] font-bold leading-[1.1] font-display tracking-tight">
-                  <span className="block text-white">Arena Polo Club</span>
-                  <span className="block bg-gradient-to-r from-[#fbbf24] via-[#d97706] to-[#fbbf24] bg-clip-text text-transparent mt-1 sm:mt-2 pb-2">
-                    Of The Season
-                  </span>
-                </h2>
-                <div className="flex flex-wrap items-center gap-3 sm:gap-4">
-                  <div className="flex items-center gap-2 sm:gap-3 bg-white/5 backdrop-blur-md border border-white/10 px-4 sm:px-5 py-2 sm:py-2.5 rounded-full">
-                    <span className="text-sm sm:text-base font-semibold text-white tracking-wide font-display">
-                      Season V Winner
-                    </span>
-                  </div>
-                  <div className="flex items-center gap-2 sm:gap-3 bg-white/5 backdrop-blur-md border border-white/10 px-4 sm:px-5 py-2 sm:py-2.5 rounded-full">
-                    <span className="text-sm sm:text-base font-semibold text-white tracking-wide font-display">
-                      The Indian Polo Awards
-                    </span>
-                  </div>
-                </div>
-              </div>
-
-              {/* Elegant Description */}
-              <p className="text-base sm:text-lg lg:text-xl text-white/80 leading-relaxed font-light max-w-2xl font-body">
-                A season defined by precision and poise. Hyderabad Polo &amp; Riding Club takes home the prestigious <strong>Arena Polo Club of the Season</strong> award, recognizing our world-class facilities, competitive spirit, and unparalleled hospitality in the sport.
-              </p>
-
-              {/* Elegant CTA Buttons */}
-              <div className="flex flex-wrap items-center gap-3 sm:gap-5 pt-4 sm:pt-6">
-                <Link
-                  href="/events/news"
-                  className="group inline-flex items-center justify-center gap-2 sm:gap-3 bg-gradient-to-r from-[#d97706] to-[#b45309] px-6 sm:px-9 py-3 sm:py-4 text-sm sm:text-base font-bold text-white shadow-2xl transition-all duration-300 hover:shadow-[0_10px_30px_-10px_#d97706] hover:-translate-y-1 font-display rounded-full border border-white/10"
-                >
-                  <span className="tracking-wide text-white">View News Coverage</span>
-                  <svg
-                    className="h-4 sm:h-5 w-4 sm:w-5 transition-transform duration-300 group-hover:translate-x-1"
-                    fill="none"
-                    stroke="currentColor"
-                    viewBox="0 0 24 24"
-                  >
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M17 8l4 4m0 0l-4 4m4-4H3" />
-                  </svg>
-                </Link>
-                <a
-                  href="https://www.instagram.com/p/DWQf6T6COAc/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center border border-white/20 bg-white/5 backdrop-blur-md px-6 sm:px-9 py-3 sm:py-4 text-sm sm:text-base font-bold text-white transition-all duration-300 hover:bg-white/10 hover:border-white/40 font-display rounded-full gap-2 hover:-translate-y-1"
-                >
-                  <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
-                     <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/>
-                  </svg>
-                  View on Instagram
-                </a>
-              </div>
-            </div>
-
-            {/* Sophisticated Image Side */}
-            <div className="relative group mt-8 lg:mt-0">
-              <div className="relative rounded-[2.5rem] overflow-hidden shadow-2xl border border-white/10 transition-all duration-700 group-hover:shadow-[0_35px_60px_-15px_rgba(217,119,6,0.25)]">
-                <div className="aspect-[4/5] sm:aspect-square lg:aspect-[4/5] relative">
-                  <Image
-                    src="/documents/news/arena-polo-club-of-the-season.jpg"
-                    alt="Arena Polo Club of the Season Award"
-                    fill
-                    className="object-cover object-center transition-transform duration-700 group-hover:scale-105"
-                    sizes="(max-width: 1024px) 100vw, 50vw"
-                    priority
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-neutral-900/95 via-neutral-900/20 to-transparent"></div>
-                </div>
-
-                {/* Elegant Bottom Badge */}
-                <div className="absolute bottom-6 left-6 right-6">
-                  <div className="bg-gradient-to-r from-neutral-900/95 to-neutral-800/95 px-6 py-4 rounded-[1.5rem] border border-white/5 backdrop-blur-xl shadow-2xl">
-                    <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#d97706] mb-1 font-display">
-                      Presented To
-                    </p>
-                    <p className="text-base sm:text-lg font-bold text-white font-display leading-tight">
-                      Hyderabad Polo &amp; Riding Club
-                    </p>
-                  </div>
-                </div>
-              </div>
-
-              {/* Decorative Elements */}
-              <div className="absolute -bottom-10 -right-10 w-40 h-40 bg-[#d97706]/20 blur-2xl -z-10 transition-opacity duration-500 group-hover:bg-[#d97706]/30"></div>
-              <div className="absolute -top-10 -left-10 w-28 h-28 bg-white/10 blur-xl -z-10"></div>
             </div>
           </div>
         </div>
