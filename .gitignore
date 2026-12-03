@@ -52,3 +52,7 @@ admin-users.json
 
 # gallery photos are served from S3, never committed
 /public/images/gallery/
+
+# obsidian
+docs/vault/.obsidian/
+/payment/secrets.php

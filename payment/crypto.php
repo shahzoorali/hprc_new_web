@@ -1,5 +1,5 @@
 <?php
-
+require_once __DIR__ . '/config.php';
 	error_reporting(0);
 
 	function encrypt($plainText,$key)

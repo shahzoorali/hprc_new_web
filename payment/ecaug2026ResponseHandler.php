@@ -15,7 +15,7 @@ require("email_templates.php");
 require_once("InventoryManagerCamp.php");
 error_reporting(0);
 
-$workingKey='00A39923BC821061266C29348FF5A3F0'; //HDFC CCAvenue
+$workingKey=hprc_secret('CCAVENUE_WORKING_KEY'); //HDFC CCAvenue
 $encResponse=$_POST["encResp"];
 $rcvdString=decrypt($encResponse,$workingKey);
 $order_status="";

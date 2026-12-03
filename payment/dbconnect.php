@@ -1,9 +1,10 @@
 <?php
+  require_once __DIR__ . '/config.php';
 
-  $dbhost = '103.21.59.27';
-  $dbuser = 'hprcin_hyd';
-  $dbpass = 'Hyd@hprc!12';
-  $dbname = 'hprcin_hyd';
+  $dbhost = hprc_secret('DB_HOST', '103.21.59.27');
+  $dbuser = hprc_secret('DB_USER', 'hprcin_hyd');
+  $dbpass = hprc_secret('DB_PASS');
+  $dbname = hprc_secret('DB_NAME', 'hprcin_hyd');
 
   $conn = mysqli_connect($dbhost, $dbuser, $dbpass, $dbname);
 

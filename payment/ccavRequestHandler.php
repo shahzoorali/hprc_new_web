@@ -39,8 +39,8 @@ require("dbconnect.php");?>
 	$merchant_data.='redirect_url=https://hprc.in/payment/success.php&';
 	$merchant_data.='cancel_url=https://hprc.in/payment/success.php&';
 	$merchant_data.='language=EN&';
-	$working_key='00A39923BC821061266C29348FF5A3F0';//HDFC CCAvenue
-	$access_code='AVPP92NE85CC15PPCC';//HDFC CCAvenue
+	$working_key=hprc_secret('CCAVENUE_WORKING_KEY');//HDFC CCAvenue
+	$access_code=hprc_secret('CCAVENUE_ACCESS_CODE');//HDFC CCAvenue
 	
 	foreach ($_POST as $key => $value){
 		$merchant_data.=$key.'='.$value.'&';

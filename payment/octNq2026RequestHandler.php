@@ -124,8 +124,8 @@ if ($conn->query($sql) === TRUE) {
 
 // CCAvenue parameters
 $merchant_data='';
-$working_key='00A39923BC821061266C29348FF5A3F0';
-$access_code='AVPP92NE85CC15PPCC';
+$working_key=hprc_secret('CCAVENUE_WORKING_KEY');
+$access_code=hprc_secret('CCAVENUE_ACCESS_CODE');
 
 $merchant_data.='merchant_id=4447589&';
 $merchant_data.='order_id='.$order_id.'&';

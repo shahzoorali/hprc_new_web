@@ -82,8 +82,8 @@ $merchant_data.='currency=INR&';
 $merchant_data.='redirect_url=https://hprc.in/payment/clubTournamentResponseHandler.php&';
 $merchant_data.='cancel_url=https://hprc.in/payment/clubTournamentResponseHandler.php&';
 $merchant_data.='language=EN&';
-$working_key='00A39923BC821061266C29348FF5A3F0';//HDFC CCAvenue
-$access_code='AVPP92NE85CC15PPCC';//HDFC CCAvenue
+$working_key=hprc_secret('CCAVENUE_WORKING_KEY');//HDFC CCAvenue
+$access_code=hprc_secret('CCAVENUE_ACCESS_CODE');//HDFC CCAvenue
 
 $merchant_data.='billing_name='.$name.'&';
 $merchant_data.='billing_tel='.$mobile.'&';
