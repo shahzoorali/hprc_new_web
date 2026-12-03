@@ -14,7 +14,9 @@ export async function GET(req: NextRequest) {
   const event = sp.get("event");
   const tournament = sp.get("tournament");
   const isClub = event === "club" && !!tournament;
-  if (!isClub && event !== "nq" && event !== "ec") {
+  const contest = sp.get("contest");
+  const isPhoto = event === "photo" && !!contest;
+  if (!isClub && !isPhoto && event !== "nq" && event !== "ec") {
     return new NextResponse("Bad request", { status: 400 });
   }
 
@@ -25,13 +27,19 @@ export async function GET(req: NextRequest) {
   }
 
   // Forward the supported filters only.
-  const params = new URLSearchParams(isClub ? { tournament: tournament! } : { event: event! });
+  const params = new URLSearchParams(
+    isClub ? { tournament: tournament! } : isPhoto ? { contest: contest! } : { event: event! },
+  );
   for (const key of ["status", "q", "from", "to"]) {
     const v = sp.get(key);
     if (v) params.set(key, v);
   }
 
-  const endpoint = isClub ? "tournament_export.php" : "export.php";
+  const endpoint = isClub
+    ? "tournament_export.php"
+    : isPhoto
+      ? "photo_contest_export.php"
+      : "export.php";
   const url = `${base.replace(/\/$/, "")}/api/admin/${endpoint}?${params.toString()}`;
   const upstream = await fetch(url, {
     headers: { "X-Admin-Token": apiToken },
@@ -48,7 +56,7 @@ export async function GET(req: NextRequest) {
       "Content-Type": "text/csv; charset=utf-8",
       "Content-Disposition":
         upstream.headers.get("Content-Disposition") ||
-        `attachment; filename="${isClub ? tournament : event}_registrations.csv"`,
+        `attachment; filename="${isClub ? tournament : isPhoto ? contest : event}_registrations.csv"`,
       "Cache-Control": "no-store",
     },
   });

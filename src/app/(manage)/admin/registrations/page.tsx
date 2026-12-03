@@ -112,6 +112,19 @@ export default async function AdminOverviewPage() {
         </section>
       ) : null}
 
+      <section className="border border-neutral-200 bg-white p-5">
+        <div className="flex items-center justify-between">
+          <h2 className="font-display text-lg font-bold text-neutral-900">
+            Amateur Polo Photography Contest — December 2026
+          </h2>
+          <Link
+            href="/admin/registrations/photo-contest"
+            className="text-sm font-semibold text-brand-700 hover:text-brand-800"
+          >
+            View entries →
+          </Link>
+        </div>
+      </section>
       {[...tournaments].reverse().map((t) => (
         <EventSummary
           key={t.slug}

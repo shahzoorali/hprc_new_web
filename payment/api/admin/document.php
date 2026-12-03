@@ -36,7 +36,7 @@ if (!file_exists($filePath)) {
 }
 
 $mimeType = mime_content_type($filePath);
-$allowedTypes = ['image/jpeg', 'image/png', 'image/gif', 'image/webp', 'application/pdf'];
+$allowedTypes = ['image/jpeg', 'image/png', 'image/gif', 'image/webp', 'image/heic', 'image/heif', 'image/tiff', 'application/pdf'];
 if (!in_array($mimeType, $allowedTypes)) {
     http_response_code(415);
     die('Invalid file type.');
@@ -44,6 +44,9 @@ if (!in_array($mimeType, $allowedTypes)) {
 
 header('Content-Type: ' . $mimeType);
 header('Content-Length: ' . filesize($filePath));
+if (isset($_GET['download'])) {
+    header('Content-Disposition: attachment; filename="' . $filename . '"');
+}
 header('Cache-Control: private, no-store');
 readfile($filePath);
 exit;

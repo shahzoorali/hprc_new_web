@@ -39,6 +39,10 @@ function admin_event_config($event) {
     if ($event === 'club') {
         return ['table' => 'club_tournament_entries', 'map' => [], 'uploadDir' => 'club_tournaments'];
     }
+    // Photography contest submissions (document.php only, dir=photos).
+    if ($event === 'photo') {
+        return ['table' => 'photo_contest_entries', 'map' => [], 'uploadDir' => 'photo_contest'];
+    }
     return null;
 }
 

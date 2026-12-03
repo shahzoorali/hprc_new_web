@@ -212,3 +212,85 @@ export async function getOctStablingSnapshot(): Promise<StablingSnapshot | null>
     return null;
   }
 }
+
+// Photography contest (payment/photo_contest.php). One table for every edition.
+export interface PhotoContestEntryRow {
+  id: number;
+  entryNo: string;
+  name: string | null;
+  age: number;
+  mobile: string | null;
+  email: string | null;
+  city: string | null;
+  isMember: boolean;
+  payMethod: "online" | "reception";
+  amount: string | null;
+  order_status: string | null;
+  paymentState: "paid" | "reception" | "unpaid";
+  photoCount: number;
+  created_at: string;
+}
+
+export interface PhotoContestListResponse {
+  contest: { slug: string; name: string; dates: string; fee: number; maxPhotos: number };
+  stats: {
+    total: number;
+    paid: number;
+    reception: number;
+    unpaid: number;
+    revenue: number;
+    photos: number;
+  };
+  entries: PhotoContestEntryRow[];
+}
+
+export interface PhotoContestPhoto {
+  id: number;
+  filePath: string;
+  name: string | null;
+  size: number;
+  created_at: string;
+}
+
+export interface PhotoContestEntryDetail extends Record<string, unknown> {
+  id: number;
+  entryNo: string;
+  contest: string;
+  contestName: string;
+  isPaid: boolean;
+  isMember: boolean;
+  payMethod: string;
+  order_status: string | null;
+  photos: PhotoContestPhoto[];
+}
+
+export function getPhotoContestEntries(
+  contest: string,
+  filters: { status?: string; q?: string } = {},
+): Promise<PhotoContestListResponse> {
+  const p = new URLSearchParams({ contest });
+  if (filters.status) p.set("status", filters.status);
+  if (filters.q) p.set("q", filters.q);
+  return getJson<PhotoContestListResponse>(`photo_contest_entries.php?${p.toString()}`);
+}
+
+export function getPhotoContestEntry(id: number): Promise<PhotoContestEntryDetail> {
+  return getJson<PhotoContestEntryDetail>(`photo_contest_entry.php?id=${id}`);
+}
+
+// Records a reception payment; PHP emails the confirmation and syncs the sheet.
+export async function markPhotoContestPaid(
+  id: number,
+  reference: string,
+): Promise<PhotoContestEntryDetail> {
+  const res = await fetch(`${apiBase()}/api/admin/photo_contest_entry.php`, {
+    method: "POST",
+    headers: authHeaders(),
+    body: new URLSearchParams({ id: String(id), action: "mark_paid", reference }),
+    cache: "no-store",
+  });
+  if (!res.ok) {
+    throw new Error(`Admin API mark_paid failed: ${res.status}`);
+  }
+  return res.json() as Promise<PhotoContestEntryDetail>;
+}

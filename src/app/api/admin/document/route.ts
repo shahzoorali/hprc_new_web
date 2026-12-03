@@ -14,7 +14,7 @@ export async function GET(req: NextRequest) {
   const file = req.nextUrl.searchParams.get("file");
   const dirParam = req.nextUrl.searchParams.get("dir");
   const dir = dirParam === "headshots" || dirParam === "photos" ? dirParam : null;
-  if ((event !== "nq" && event !== "ec" && event !== "club") || !file) {
+  if ((event !== "nq" && event !== "ec" && event !== "club" && event !== "photo") || !file) {
     return new NextResponse("Bad request", { status: 400 });
   }
 
@@ -24,7 +24,7 @@ export async function GET(req: NextRequest) {
     return new NextResponse("Server not configured", { status: 500 });
   }
 
-  const url = `${base.replace(/\/$/, "")}/api/admin/document.php?event=${event}&file=${encodeURIComponent(file)}${dir ? `&dir=${dir}` : ""}`;
+  const url = `${base.replace(/\/$/, "")}/api/admin/document.php?event=${event}&file=${encodeURIComponent(file)}${dir ? `&dir=${dir}` : ""}${req.nextUrl.searchParams.has("download") ? "&download=1" : ""}`;
   const upstream = await fetch(url, {
     headers: { "X-Admin-Token": apiToken },
     cache: "no-store",
@@ -39,6 +39,9 @@ export async function GET(req: NextRequest) {
     headers: {
       "Content-Type": upstream.headers.get("Content-Type") || "application/octet-stream",
       "Cache-Control": "private, no-store",
+      ...(upstream.headers.get("Content-Disposition")
+        ? { "Content-Disposition": upstream.headers.get("Content-Disposition")! }
+        : {}),
     },
   });
 }
