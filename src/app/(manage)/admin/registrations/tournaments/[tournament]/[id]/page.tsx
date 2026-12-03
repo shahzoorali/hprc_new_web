@@ -2,7 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 
 import { StatusPill } from "@/components/admin/status-pill";
-import { getClubTournament } from "@/content/club-tournaments";
+import { getClubTournament, HORSE_OPTIONS } from "@/content/club-tournaments";
 import { getTournamentEntry } from "@/lib/admin-api";
 
 export const dynamic = "force-dynamic";
@@ -85,6 +85,12 @@ export default async function TournamentEntryPage({
             <Field label="Email" value={rec.email} />
             <Field label="Membership no." value={rec.membershipNo} />
             <Field label="Handicap / level" value={rec.handicap} />
+            {tournament.askHorses && (
+              <Field
+                label="Horses"
+                value={HORSE_OPTIONS.find((o) => o.value === rec.horses)?.label ?? rec.horses}
+              />
+            )}
           </dl>
         </Card>
 

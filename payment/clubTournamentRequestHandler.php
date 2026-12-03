@@ -19,7 +19,7 @@ if (!$tournament) {
     http_response_code(400);
     exit('Unknown tournament.');
 }
-if (empty($tournament['registrationOpen'])) {
+if (!club_tournament_is_open($tournament)) {
     header("Location: " . $tournament['pagePath'] . "#register");
     exit();
 }
@@ -29,6 +29,16 @@ $mobile = isset($_POST['mobile']) ? trim($_POST['mobile']) : '';
 $email = isset($_POST['email']) ? trim($_POST['email']) : '';
 $membershipNo = isset($_POST['membershipNo']) ? trim($_POST['membershipNo']) : '';
 $handicap = isset($_POST['handicap']) ? trim($_POST['handicap']) : '';
+$horses = isset($_POST['horses']) ? trim($_POST['horses']) : '';
+if (!empty($tournament['askHorses'])) {
+    if (!array_key_exists($horses, club_tournament_horse_options())) {
+        error_log("CLUB_TOURNAMENT ($slug): Rejected missing/invalid horses choice.");
+        http_response_code(400);
+        exit('Please choose own ponies or club horses.');
+    }
+} else {
+    $horses = '';
+}
 
 // Fee is fixed server-side; never trust a posted amount.
 $amount = (int)$tournament['fee'];
@@ -61,13 +71,14 @@ if (isset($_FILES['photo']) && $_FILES['photo']['error'] == 0) {
     }
 }
 
-$sql = "INSERT INTO club_tournament_entries (tournament, name, mobile, email, membershipNo, handicap, photoPath, amount, currency)
+$sql = "INSERT INTO club_tournament_entries (tournament, name, mobile, email, membershipNo, handicap, horses, photoPath, amount, currency)
         VALUES ('".$conn->real_escape_string($slug)."',
                 '".$conn->real_escape_string($name)."',
                 '".$conn->real_escape_string($mobile)."',
                 '".$conn->real_escape_string($email)."',
                 '".$conn->real_escape_string($membershipNo)."',
                 '".$conn->real_escape_string($handicap)."',
+                '".$conn->real_escape_string($horses)."',
                 '".$conn->real_escape_string($photoPath)."',
                 '$amount', '$currency')";
 $conn->query($sql);

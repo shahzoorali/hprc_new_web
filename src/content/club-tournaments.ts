@@ -29,7 +29,26 @@ export type ClubTournament = {
   pagePath: string;
   description: string;
   heroImage: string;
+  /** Entries close at this moment (ISO, IST). Must match registrationClose in the PHP registry. */
+  registrationClose?: string;
+  /** Human-readable closing time shown on the form, e.g. "Sunday 6 December, 6:00 PM". */
+  registrationCloseLabel?: string;
+  /** Ask own ponies vs club horses (must match askHorses in the PHP registry). */
+  askHorses?: boolean;
 };
+
+export const HORSE_OPTIONS = [
+  { value: "own", label: "Own ponies", hint: "No chukker coupons needed" },
+  { value: "club", label: "Club horses", hint: "I hold, or will top up, valid chukker coupons" },
+  { value: "both", label: "Both", hint: "Own ponies plus club horses (coupons needed)" },
+] as const;
+
+/** True while entries are accepted (flag on and before registrationClose). */
+export function isClubTournamentOpen(t: ClubTournament, now: Date = new Date()): boolean {
+  if (!t.registrationOpen) return false;
+  if (t.registrationClose && now > new Date(t.registrationClose)) return false;
+  return true;
+}
 
 export const clubTournaments: ClubTournament[] = [
   {
@@ -46,6 +65,24 @@ export const clubTournaments: ClubTournament[] = [
     description:
       "A four-day polo tournament open exclusively to HPRC members. Register as an individual player; teams will be formed by the organisers.",
     heroImage: "/photo-1553531580-6520e75d0458.png",
+  },
+  {
+    slug: "polo-2026-12",
+    name: "HPRC Arena Polo Tournament",
+    label: "December 2026",
+    sport: "polo",
+    edition: "December 2026",
+    dateRange: "17 – 20 December 2026",
+    venue: "HPRC Arena, Aziznagar",
+    fee: 5000,
+    registrationOpen: true,
+    registrationClose: "2026-12-06T18:00:00+05:30",
+    registrationCloseLabel: "Sunday 6 December, 6:00 PM",
+    askHorses: true,
+    pagePath: "/events/hprc-arena-polo-dec-26",
+    description:
+      "The second edition of the HPRC Arena Polo Tournament, played under lights. Members enter as individuals; the Tournament Committee ranks every entrant and draws six balanced teams.",
+    heroImage: "/events/arena-polo-dec-2026/hero.jpg",
   },
 ];
 

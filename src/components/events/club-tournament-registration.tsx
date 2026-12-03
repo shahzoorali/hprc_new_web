@@ -3,7 +3,12 @@
 import { useState } from "react";
 
 import { PageHero } from "@/components/ui/page-hero";
-import { type ClubTournament, clubTournamentTitle } from "@/content/club-tournaments";
+import {
+  type ClubTournament,
+  clubTournamentTitle,
+  HORSE_OPTIONS,
+  isClubTournamentOpen,
+} from "@/content/club-tournaments";
 
 type FormState = {
   name: string;
@@ -11,6 +16,7 @@ type FormState = {
   email: string;
   membershipNo: string;
   handicap: string;
+  horses: string;
   memberConfirm: boolean;
   photo: string;
 };
@@ -21,6 +27,7 @@ const INITIAL: FormState = {
   email: "",
   membershipNo: "",
   handicap: "",
+  horses: "",
   memberConfirm: false,
   photo: "",
 };
@@ -29,7 +36,15 @@ const MAX_PHOTO_BYTES = 5 * 1024 * 1024;
 
 type Errors = Partial<Record<keyof FormState, string>>;
 
-export function ClubTournamentRegistration({ tournament }: { tournament: ClubTournament }) {
+export function ClubTournamentRegistration({
+  tournament,
+  children,
+}: {
+  tournament: ClubTournament;
+  /** Extra page content (programme, rules, ...) shown between the summary cards and the form. */
+  children?: React.ReactNode;
+}) {
+  const open = isClubTournamentOpen(tournament);
   const feeLabel = `₹${tournament.fee.toLocaleString("en-IN")}`;
   const [form, setForm] = useState<FormState>(INITIAL);
   const [errors, setErrors] = useState<Errors>({});
@@ -77,6 +92,7 @@ export function ClubTournamentRegistration({ tournament }: { tournament: ClubTou
     if (!/^\S+@\S+\.\S+$/.test(form.email)) e.email = "Enter a valid email address";
     if (!form.membershipNo.trim()) e.membershipNo = "HPRC membership number is required";
     if (!form.handicap.trim()) e.handicap = "Handicap / skill level is required";
+    if (tournament.askHorses && !form.horses) e.horses = "Please choose own ponies or club horses";
     if (!photoFile) e.photo = "Please upload your photo";
     if (!form.memberConfirm) e.memberConfirm = "Please confirm you are an HPRC member";
     setErrors(e);
@@ -112,6 +128,9 @@ export function ClubTournamentRegistration({ tournament }: { tournament: ClubTou
           ["Dates", tournament.dateRange],
           ["Venue", tournament.venue],
           ["Entry fee", `${feeLabel} per player`],
+          ...(tournament.registrationCloseLabel
+            ? [["Entries close", tournament.registrationCloseLabel]]
+            : []),
         ].map(([k, v]) => (
           <div key={k} className="rounded-2xl border bg-white p-5 shadow-sm">
             <p className="text-xs font-bold tracking-widest text-brand-600">{k.toUpperCase()}</p>
@@ -119,6 +138,8 @@ export function ClubTournamentRegistration({ tournament }: { tournament: ClubTou
           </div>
         ))}
       </section>
+
+      {children}
 
       <section id="register" className="container max-w-2xl mx-auto">
         <div className="rounded-3xl border bg-white p-6 md:p-10 shadow-xl">
@@ -216,6 +237,40 @@ export function ClubTournamentRegistration({ tournament }: { tournament: ClubTou
               </div>
             </div>
 
+            {tournament.askHorses && (
+              <fieldset>
+                <legend className="mb-2 text-sm font-semibold">Horses *</legend>
+                <div className="grid gap-3 sm:grid-cols-3">
+                  {HORSE_OPTIONS.map((o) => (
+                    <label
+                      key={o.value}
+                      className={`cursor-pointer rounded-xl border p-3 text-sm ${
+                        form.horses === o.value ? "border-brand-600 bg-brand-50" : "border-gray-300"
+                      }`}
+                    >
+                      <span className="flex items-center gap-2 font-semibold text-gray-900">
+                        <input
+                          type="radio"
+                          name="horses"
+                          value={o.value}
+                          checked={form.horses === o.value}
+                          onChange={() => set("horses", o.value)}
+                          className="accent-brand-600"
+                        />
+                        {o.label}
+                      </span>
+                      <span className="mt-1 block text-xs text-gray-500">{o.hint}</span>
+                    </label>
+                  ))}
+                </div>
+                <p className="mt-2 text-xs text-gray-500">
+                  Club horses are allotted only against valid chukker coupons, over and above the
+                  entry fee. Top up at the Polo Office before the draw.
+                </p>
+                {errors.horses && <p className="mt-1 text-xs text-red-600">{errors.horses}</p>}
+              </fieldset>
+            )}
+
             <div>
               <label className="mb-1 block text-sm font-semibold" htmlFor="photo">
                 Your photo *
@@ -268,10 +323,10 @@ export function ClubTournamentRegistration({ tournament }: { tournament: ClubTou
 
             <button
               type="submit"
-              disabled={submitting || !tournament.registrationOpen}
+              disabled={submitting || !open}
               className="w-full rounded-xl bg-brand-900 px-8 py-4 text-sm font-bold tracking-widest text-white transition-all hover:bg-brand-800 disabled:opacity-60"
             >
-              {!tournament.registrationOpen
+              {!open
                 ? "REGISTRATIONS CLOSED"
                 : submitting
                   ? "REDIRECTING TO PAYMENT…"

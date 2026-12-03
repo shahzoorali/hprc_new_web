@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 
 import { FilterBar } from "@/components/admin/filter-bar";
 import { StatusPill } from "@/components/admin/status-pill";
-import { clubTournamentTitle, getClubTournament } from "@/content/club-tournaments";
+import { clubTournamentTitle, getClubTournament, HORSE_OPTIONS } from "@/content/club-tournaments";
 import { getTournamentEntries } from "@/lib/admin-api";
 
 export const dynamic = "force-dynamic";
@@ -74,6 +74,7 @@ export default async function TournamentEntriesPage({
               <th className="px-4 py-3 font-semibold">Player</th>
               <th className="px-4 py-3 font-semibold">Membership no.</th>
               <th className="px-4 py-3 font-semibold">Handicap / level</th>
+              {tournament.askHorses && <th className="px-4 py-3 font-semibold">Horses</th>}
               <th className="px-4 py-3 font-semibold">Amount</th>
               <th className="px-4 py-3 font-semibold">Status</th>
               <th className="px-4 py-3 font-semibold">Date</th>
@@ -83,7 +84,10 @@ export default async function TournamentEntriesPage({
           <tbody className="divide-y divide-neutral-100">
             {rows.length === 0 ? (
               <tr>
-                <td colSpan={7} className="px-4 py-10 text-center text-neutral-400">
+                <td
+                  colSpan={tournament.askHorses ? 8 : 7}
+                  className="px-4 py-10 text-center text-neutral-400"
+                >
                   No entries match these filters.
                 </td>
               </tr>
@@ -98,6 +102,11 @@ export default async function TournamentEntriesPage({
                   </td>
                   <td className="px-4 py-3 text-neutral-700">{r.membershipNo || "—"}</td>
                   <td className="px-4 py-3 text-neutral-700">{r.handicap || "—"}</td>
+                  {tournament.askHorses && (
+                    <td className="px-4 py-3 text-neutral-700">
+                      {HORSE_OPTIONS.find((o) => o.value === r.horses)?.label ?? "—"}
+                    </td>
+                  )}
                   <td className="px-4 py-3 text-neutral-700">
                     {r.amount ? INR.format(Number(r.amount)) : "—"}
                   </td>

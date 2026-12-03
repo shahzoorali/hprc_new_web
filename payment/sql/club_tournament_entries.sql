@@ -10,6 +10,7 @@ CREATE TABLE IF NOT EXISTS `club_tournament_entries` (
   `email`          VARCHAR(255) DEFAULT NULL,
   `membershipNo`   VARCHAR(64)  DEFAULT NULL,
   `handicap`       VARCHAR(64)  DEFAULT NULL,
+  `horses`         VARCHAR(16)  DEFAULT NULL,
   `photoPath`      VARCHAR(512) DEFAULT NULL,
   `amount`         VARCHAR(32)  DEFAULT NULL,
   `currency`       VARCHAR(8)   DEFAULT 'INR',
@@ -35,3 +36,7 @@ CREATE TABLE IF NOT EXISTS `club_tournament_entries` (
 -- SELECT id, 'polo-2026-10', name, mobile, email, membershipNo, handicap, photoPath, amount, currency,
 --    order_status, tracking_id, bank_ref_no, payment_mode, status_message, trans_date, created_at
 -- FROM `polo_oct2026`;
+
+-- 2026-12: own ponies / club horses question (polo-2026-12 onwards). Run once on
+-- an existing table before deploying the December edition.
+-- ALTER TABLE `club_tournament_entries` ADD COLUMN `horses` VARCHAR(16) DEFAULT NULL AFTER `handicap`;

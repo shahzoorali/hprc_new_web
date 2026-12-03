@@ -29,7 +29,7 @@ header('Cache-Control: no-store');
 
 $out = fopen('php://output', 'w');
 fputcsv($out, [
-    'ID', 'Name', 'Mobile', 'Email', 'Membership No', 'Handicap / Level', 'Amount', 'Currency',
+    'ID', 'Name', 'Mobile', 'Email', 'Membership No', 'Handicap / Level', 'Horses', 'Amount', 'Currency',
     'Status', 'Tracking ID', 'Bank Ref', 'Payment Mode', 'Trans Date', 'Photo Path', 'Created At',
 ]);
 
@@ -37,7 +37,7 @@ if ($result) {
     while ($row = $result->fetch_assoc()) {
         fputcsv($out, [
             $row['id'], $row['name'], $row['mobile'], $row['email'], $row['membershipNo'],
-            $row['handicap'], $row['amount'], $row['currency'], $row['order_status'],
+            $row['handicap'], isset($row['horses']) ? $row['horses'] : '', $row['amount'], $row['currency'], $row['order_status'],
             $row['tracking_id'], $row['bank_ref_no'], $row['payment_mode'], $row['trans_date'],
             $row['photoPath'], $row['created_at'],
         ]);

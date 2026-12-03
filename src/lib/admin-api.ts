@@ -67,6 +67,7 @@ export interface TournamentEntryRow {
   mobile: string | null;
   membershipNo: string | null;
   handicap: string | null;
+  horses?: string | null;
   amount: string | null;
   order_status: string | null;
   isSuccess: boolean;

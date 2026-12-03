@@ -28,6 +28,7 @@ while ($row = $result->fetch_assoc()) {
         'mobile'       => $row['mobile'],
         'membershipNo' => $row['membershipNo'],
         'handicap'     => $row['handicap'],
+        'horses'       => isset($row['horses']) ? $row['horses'] : null,
         'amount'       => $row['amount'],
         'order_status' => $row['order_status'],
         'isSuccess'    => admin_is_success($row['order_status']),
