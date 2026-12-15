@@ -71,7 +71,7 @@ if ($sendFor) {
     } else {
         $b = $sendFor[2];
         $html = get_failed_email_body($b['name'], $entryNo, $f['status_message'], $sendFor[0]['name']);
-        send_hprc_email($b['email'], $b['name'], 'Payment Notification - ' . $sendFor[0]['name'], $html);
+        send_hprc_email($b['email'], $b['name'], 'Payment Notification - ' . $sendFor[0]['name'], photo_contest_with_sponsor($html));
     }
 }
 exit();

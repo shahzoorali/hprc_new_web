@@ -149,6 +149,20 @@ export default async function HomePage() {
                 <p className="text-xs font-semibold uppercase tracking-[0.2em] text-gold-400">
                   Register by Wednesday 16 December
                 </p>
+                <div className="flex items-center gap-3">
+                  <span className="text-[11px] font-bold uppercase tracking-[0.2em] text-white/60">
+                    Official sponsor
+                  </span>
+                  <span className="rounded bg-white px-2 py-1">
+                    <Image
+                      src="/events/photo-contest-2026/fujifilm.png"
+                      alt="Fujifilm"
+                      width={800}
+                      height={270}
+                      className="h-7 w-auto object-contain"
+                    />
+                  </span>
+                </div>
                 <div className="flex flex-wrap gap-3 pt-1">
                   <Link
                     href="/events/polo-photography-contest-dec-26#register"

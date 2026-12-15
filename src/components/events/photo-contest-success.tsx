@@ -7,6 +7,8 @@ import { Suspense } from "react";
 import { PageHero } from "@/components/ui/page-hero";
 import { type PhotoContest } from "@/content/photo-contest";
 
+import { PhotoContestSponsor } from "./photo-contest-sponsor";
+
 function Content({ contest }: { contest: PhotoContest }) {
   const sp = useSearchParams();
   const status = sp.get("status");
@@ -33,6 +35,7 @@ function Content({ contest }: { contest: PhotoContest }) {
           description={contest.tagline}
           backgroundImage={contest.heroImage}
         />
+        <PhotoContestSponsor className="mt-8" />
       </div>
 
       <section className="container mx-auto max-w-2xl space-y-8 text-center">
@@ -51,6 +54,18 @@ function Content({ contest }: { contest: PhotoContest }) {
             </>
           )}
           <p className="mt-6 text-lg text-gray-700">{message}</p>
+          {ok && (
+            <p className="mt-4 text-sm text-gray-600">
+              Shooting sessions, the match schedule and the FUJIFILM Corners:{" "}
+              <Link
+                href={`${contest.pagePath}#when-and-where`}
+                className="font-semibold text-brand-700 underline"
+              >
+                when and where to photograph
+              </Link>
+              .
+            </p>
+          )}
 
           {paid && (trackingId || amount) && (
             <div className="mt-8 flex flex-col gap-3 border bg-gray-50 p-6 text-left text-sm text-gray-800">

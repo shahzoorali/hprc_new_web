@@ -8,6 +8,12 @@ HPRC Amateur Polo Photography Contest 2026 (slug `polo-photo-2026-12`). Open to 
 - `.../submit` — entrant signs in with entry no + registered mobile, uploads one file per request (JPG/PNG/HEIC/TIFF, 25 MB each).
 - Display copy: `src/content/photo-contest.ts`. Server truth (fee, deadlines, flags, max photos, sheet URL): `payment/photo_contest.php`.
 
+## Sponsor
+Fujifilm is the official sponsor. Logo at `public/events/photo-contest-2026/fujifilm.png` (cropped from the sponsor PDF). Shown by `PhotoContestSponsor` (`src/components/events/photo-contest-sponsor.tsx`) under the hero on the contest, success and submit pages, and on the homepage contest card. All participant emails go through `photo_contest_with_sponsor()` in `payment/photo_contest.php`, which inserts the logo (absolute hprc.in URL) above the email footer. Staff notification emails don't carry it.
+
+## Note to contestants
+Club letter HPRC/PHOTO/2026/02 (14 Dec) is on the contest page as the `#when-and-where` section (sessions 6–9 am / 5–7 pm / arena matches, match schedule, two FUJIFILM Corners, safety) plus PDF at `public/documents/HPRC_Photography_Contest_Note_to_Contestants.pdf`. The letter says to send photos to Affan; the site keeps the upload page as the official route, with Affan as the help contact. Success page and confirmation email link to the section. The tournament has two sponsors: Inhabit (presenting) and Radha TMT, both shown on the tournament page.
+
 ## Backend
 - Tables `photo_contest_entries`, `photo_contest_photos` (`payment/sql/photo_contest.sql`).
 - `photoContestRequestHandler.php` — saves entry; `payMethod=online` → CCAvenue, `reception` → status `Awaiting reception payment`.

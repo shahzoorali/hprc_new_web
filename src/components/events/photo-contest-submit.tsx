@@ -5,6 +5,8 @@ import { useRef, useState } from "react";
 import { PageHero } from "@/components/ui/page-hero";
 import { PAYMENT_BASE, type PhotoContest } from "@/content/photo-contest";
 
+import { PhotoContestSponsor } from "./photo-contest-sponsor";
+
 type Photo = { id: number; name: string; size: number };
 type Session = { entryNo: string; name: string; max: number; open: boolean; photos: Photo[] };
 
@@ -103,6 +105,7 @@ export function PhotoContestSubmit({ contest }: { contest: PhotoContest }) {
           description={`Upload up to ${contest.maxPhotos} original, full-size photographs taken at HPRC during the contest. JPG, PNG, HEIC or TIFF, up to 25 MB each.`}
           backgroundImage={contest.heroImage}
         />
+        <PhotoContestSponsor className="mt-8" />
       </div>
 
       <section className="container mx-auto max-w-2xl">

@@ -142,6 +142,9 @@ export function ArenaPoloDec2026Content() {
             height={60}
             className="h-12 w-auto object-contain"
           />
+          <p className="text-xs font-bold uppercase tracking-[0.25em] text-gray-500">
+            Sponsored by <span className="text-brand-900">Radha TMT</span>
+          </p>
         </div>
       </section>
 

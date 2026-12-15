@@ -105,14 +105,30 @@ function photo_contest_push_sheet($cfg, $row) {
     curl_close($ch);
 }
 
+// Fujifilm is the contest's official sponsor: add its logo to every contest email.
+function photo_contest_with_sponsor($html) {
+    $block = "<div style='padding: 20px; text-align: center; border-top: 1px solid #eee;'>"
+        . "<p style='margin: 0 0 10px; font-size: 11px; color: #888; text-transform: uppercase; letter-spacing: 0.15em;'>Official sponsor</p>"
+        . "<img src='https://hprc.in/events/photo-contest-2026/fujifilm.png' alt='Fujifilm' width='200' style='width: 200px; max-width: 60%; height: auto;'>"
+        . "</div>";
+    $at = strrpos($html, "<div style='background-color: #f9f9f9");
+    if ($at === false) {
+        $at = strrpos($html, '</div>');
+    }
+    return $at === false ? $html . $block : substr($html, 0, $at) . $block . substr($html, $at);
+}
+
 // Confirmation email + admin notification for a paid entry.
 function photo_contest_send_confirmation($cfg, $row) {
     $entryNo = photo_contest_entry_no($row['id']);
     if (!empty($row['email'])) {
         $details = ['events' => "Entry number: $entryNo. Collect your pass at the HPRC reception. "
-            . "Upload up to {$cfg['maxPhotos']} photographs at https://hprc.in{$cfg['pagePath']}/submit by 30 December."];
+            . "Upload up to {$cfg['maxPhotos']} photographs at https://hprc.in{$cfg['pagePath']}/submit by 30 December. "
+            . "Shooting sessions: morning 6-9 am, evening 5-7 pm, and the arena polo matches 17-20 December (Final on Sunday 20th). "
+            . "At the arena, use the two FUJIFILM Corners. No flash or drones. "
+            . "Full details: https://hprc.in{$cfg['pagePath']}#when-and-where"];
         $html = get_success_email_body($row['name'], $entryNo, $row['amount'], $row['tracking_id'] ?: 'Reception', $details, $cfg['name'], $cfg['dates']);
-        send_hprc_email($row['email'], $row['name'], "Entry Confirmed ($entryNo) - " . $cfg['name'], $html);
+        send_hprc_email($row['email'], $row['name'], "Entry Confirmed ($entryNo) - " . $cfg['name'], photo_contest_with_sponsor($html));
     }
     $rows = [
         'Entry no' => $entryNo, 'Name' => $row['name'], 'Age' => $row['age'], 'Mobile' => $row['mobile'],
