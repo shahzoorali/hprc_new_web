@@ -175,15 +175,23 @@ export function PhotoContestPage({ contest }: { contest: PhotoContest }) {
           <table className="w-full border border-brand-100 bg-white text-left text-sm">
             <thead className="bg-brand-900 text-white">
               <tr>
-                <th className="p-3">Session</th>
-                <th className="p-3">Time</th>
-                <th className="p-3">What you can photograph</th>
+                <th scope="col" className="p-3">
+                  Session
+                </th>
+                <th scope="col" className="p-3">
+                  Time
+                </th>
+                <th scope="col" className="p-3">
+                  What you can photograph
+                </th>
               </tr>
             </thead>
             <tbody>
               {sessions.map(([a, b, c]) => (
                 <tr key={a} className="border-t border-brand-100">
-                  <td className="p-3 font-semibold text-brand-900">{a}</td>
+                  <th scope="row" className="p-3 font-semibold text-brand-900">
+                    {a}
+                  </th>
                   <td className="p-3">{b}</td>
                   <td className="p-3 text-gray-700">{c}</td>
                 </tr>
@@ -201,10 +209,26 @@ export function PhotoContestPage({ contest }: { contest: PhotoContest }) {
         </h3>
         <div className="overflow-x-auto">
           <table className="w-full border border-brand-100 bg-white text-left text-sm">
+            <caption className="sr-only">Match schedule, 17 to 20 December</caption>
+            <thead className="bg-brand-900 text-white">
+              <tr>
+                <th scope="col" className="p-3">
+                  Day
+                </th>
+                <th scope="col" className="p-3">
+                  Date
+                </th>
+                <th scope="col" className="p-3">
+                  In the arena
+                </th>
+              </tr>
+            </thead>
             <tbody>
               {matchDays.map(([d, dt, w]) => (
-                <tr key={d} className="border-t border-brand-100 first:border-t-0">
-                  <td className="p-3 font-semibold text-brand-900">{d}</td>
+                <tr key={d} className="border-t border-brand-100 ">
+                  <th scope="row" className="p-3 font-semibold text-brand-900">
+                    {d}
+                  </th>
                   <td className="p-3">{dt}</td>
                   <td
                     className={`p-3 ${w === "The Final" ? "font-bold text-brand-700" : "text-gray-700"}`}

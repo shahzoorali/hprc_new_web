@@ -157,8 +157,8 @@ export default async function HomePage() {
                     <Image
                       src="/events/photo-contest-2026/fujifilm.png"
                       alt="Fujifilm"
-                      width={800}
-                      height={270}
+                      width={83}
+                      height={28}
                       className="h-7 w-auto object-contain"
                     />
                   </span>

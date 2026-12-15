@@ -11,8 +11,8 @@ export function PhotoContestSponsor({ className = "" }: { className?: string }) 
         <Image
           src="/events/photo-contest-2026/fujifilm.png"
           alt="Fujifilm"
-          width={800}
-          height={270}
+          width={142}
+          height={48}
           className="h-12 w-auto object-contain"
         />
       </div>

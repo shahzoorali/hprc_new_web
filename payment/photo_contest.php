@@ -128,6 +128,13 @@ function photo_contest_send_confirmation($cfg, $row) {
             . "At the arena, use the two FUJIFILM Corners. No flash or drones. "
             . "Full details: https://hprc.in{$cfg['pagePath']}#when-and-where"];
         $html = get_success_email_body($row['name'], $entryNo, $row['amount'], $row['tracking_id'] ?: 'Reception', $details, $cfg['name'], $cfg['dates']);
+        // The shared template is worded for online event entries; adjust it for the contest.
+        $html = str_replace('Selected Events:', 'Your entry', $html);
+        if ($row['payMethod'] === 'reception') {
+            $html = str_replace('Your payment was successful and your entry has been secured.',
+                'Your entry fee has been received at the club reception and your entry is confirmed.', $html);
+        }
+        $html = preg_replace('~(?<![\'"=])(https://hprc\.in/[^\s<\'"]*[^\s<\'".,])~', "<a href='$1' style='color: #b19355;'>$1</a>", $html);
         send_hprc_email($row['email'], $row['name'], "Entry Confirmed ($entryNo) - " . $cfg['name'], photo_contest_with_sponsor($html));
     }
     $rows = [
